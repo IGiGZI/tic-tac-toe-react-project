@@ -1,0 +1,83 @@
+some notes before starting a manual rebuild :
+- get the index.css style rules
+
+- planning the project
+    -- the players and players' names
+    -- the game board
+    -- the log
+
+- starting off, not all content should go in the app.jsx
+    content that doesnt need to change can stay in the index file
+
+- manage players inside an ol with id = players
+    <main>
+			<div id="game-container">
+				<ol id="players">
+					<li>
+						<span className="player">
+							<span className="player-name">Player 1</span>
+							<span className="player-symbol">X</span>
+						</span>
+                        <button>Edit</button>
+					</li>
+					<li>
+						<span className="player">
+							<span className="player-name">Player 2</span>
+							<span className="player-symbol">O</span>
+						</span>
+                        <button>Edit</button>
+					</li>
+				</ol>
+				GAME BOARD
+			</div>
+			LOG
+	</main>
+
+- move players into a single component
+
+- next up work on the edit button logic, think gigz, you need a state to edit player names, also another state for editing
+
+- for creating the game board, use an ol and inside it dynamically map the the array of rows and cols outputting lis
+	also remember there is a nested ol, and a button inside the nested ol li thats the actual square
+
+- careful when updating the gameboard its all arrays so copy so you can change immutably
+
+=================================
+
+things that i will carry over :
+
+	index.css
+	winningCombinations
+	publicFolder
+
+html structure
+	app.jsx
+	main
+		div.game-container
+			ol.players
+				playerComponents
+			ol.players
+			{gameOver}
+			gameBoardComponent
+		div.game-container
+		logComponent
+	main
+
+	player
+	li
+		span.player
+			{editablePlayerName}
+			span.PlayerSymbol
+		span.player
+		button
+	li
+
+	gameboard
+	ol.gameBoard
+		.map(li ol .map(li) ol li)
+	ol.gameBoard
+	
+
+
+
+
